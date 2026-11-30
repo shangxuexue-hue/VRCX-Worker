@@ -3810,7 +3810,7 @@ export async function handleEventsDataRoutes(request: Request, env: Env, url: UR
         const activeTables = Number(wantGps) + Number(wantOnline || wantOffline) + Number(wantStatus) + Number(wantBio);
         if (activeTables === 0) return [];
 
-        const perTable = activeTables === 1 ? Math.min(limit, 100) : Math.max(15, Math.min(limit, 60));
+        const perTable = activeTables === 1 ? Math.min(limit, 1000) : Math.max(15, Math.min(limit, 400));
         const stmts: D1PreparedStatement[] = [];
         const kinds: Array<'gps' | 'oo' | 'status' | 'bio'> = [];
 
@@ -3966,7 +3966,8 @@ export async function handleEventsDataRoutes(request: Request, env: Env, url: UR
                 .filter(Boolean);
             const dateFrom = (url.searchParams.get('dateFrom') ?? '').trim();
             const dateTo = (url.searchParams.get('dateTo') ?? '').trim();
-            const items = await runFilteredFeedQuery(limit, rawTypes, [], dateFrom, dateTo);
+            const effectiveLimit = dateFrom || dateTo ? Math.max(limit, 500) : limit;
+            const items = await runFilteredFeedQuery(effectiveLimit, rawTypes, [], dateFrom, dateTo);
             return Response.json({ ok: true, data: items });
         }
 
