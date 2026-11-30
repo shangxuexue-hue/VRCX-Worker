@@ -29,7 +29,7 @@ import {
 } from './coreData';
 import { getLegacyImportedStats } from './legacyMigration';
 
-const MAX_LIMIT = 100;
+const MAX_LIMIT = 1000;
 
 function clampLimit(val: string | null, fallback = 50): number {
     if (val == null || val.trim() === '') return fallback;
@@ -5064,3 +5064,4 @@ export async function handleEventsDataRoutes(request: Request, env: Env, url: UR
 
     return null;
 }
+
